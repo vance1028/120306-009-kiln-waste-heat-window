@@ -7,6 +7,10 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "demo": "node tools/demo.mjs",
+    "device": "node tools/device.mjs inputs.json",
+    "serve": "node tools/service.mjs --data .data/service --port 0",
+    "cli": "node tools/ops.mjs"
   }
 }
