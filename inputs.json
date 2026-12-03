@@ -1,0 +1,128 @@
+{
+  "heat": [
+    {
+      "id": "h1",
+      "kind": "common",
+      "group": "P",
+      "boot": "a",
+      "span": [
+        4,
+        9
+      ],
+      "units": 9
+    },
+    {
+      "id": "h2",
+      "kind": "directional",
+      "box": "X",
+      "boot": "x",
+      "span": [
+        7,
+        10
+      ],
+      "direction": "in",
+      "units": 6
+    },
+    {
+      "id": "h3",
+      "kind": "directional",
+      "box": "Y",
+      "boot": "y",
+      "span": [
+        9,
+        13
+      ],
+      "direction": "out",
+      "units": 3
+    },
+    {
+      "id": "h4",
+      "kind": "common",
+      "group": "P",
+      "boot": "a",
+      "span": [
+        1,
+        4
+      ],
+      "units": 4
+    }
+  ],
+  "valves": [
+    {
+      "id": "v1",
+      "kind": "accepted",
+      "box": "Y",
+      "at": 8
+    },
+    {
+      "id": "v2",
+      "kind": "applied",
+      "box": "Y",
+      "at": 12
+    }
+  ],
+  "batches": [
+    {
+      "id": "M",
+      "box": "X",
+      "mode": "continuous",
+      "minimum": 5,
+      "state": "started"
+    },
+    {
+      "id": "N",
+      "box": "Y",
+      "mode": "interruptible",
+      "minimum": 4
+    }
+  ],
+  "schedules": [
+    {
+      "at": 10,
+      "kind": "retained",
+      "furnace": "K",
+      "units": 4
+    }
+  ],
+  "field": [
+    {
+      "id": "w1",
+      "kind": "loaded",
+      "batch": "M",
+      "at": 7
+    },
+    {
+      "id": "w2",
+      "kind": "loaded",
+      "batch": "N",
+      "at": 8
+    }
+  ],
+  "availability": [
+    {
+      "id": "independent-Y",
+      "box": "Y",
+      "allowed": [
+        "preheat"
+      ],
+      "units": 4,
+      "local": true
+    }
+  ],
+  "delivery": [
+    {
+      "id": "a1",
+      "batch": "M",
+      "stage": "loading",
+      "kind": "received",
+      "at": 8
+    },
+    {
+      "id": "a2",
+      "batch": "N",
+      "stage": "preheat",
+      "kind": "requested",
+      "at": 10
+    }
+  ]
+}
